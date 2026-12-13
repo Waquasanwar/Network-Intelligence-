@@ -67,7 +67,7 @@ export function Tabs({ items, current, base }: { items: { key: string; label: st
           href={t.key === items[0].key ? base : `${base}?tab=${t.key}`}
           className={cn(
             "h-9 px-4 inline-flex items-center text-[13.5px] whitespace-nowrap transition-colors duration-200 rounded-full",
-            current === t.key ? "bg-navy text-white font-semibold dark:text-canvas" : "text-ink-muted font-medium hover:text-ink hover:bg-surface-muted",
+            current === t.key ? "tab-on bg-navy text-white font-semibold dark:text-canvas" : "text-ink-muted font-medium hover:text-ink hover:bg-surface-muted",
           )}
         >
           {t.label}

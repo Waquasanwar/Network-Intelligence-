@@ -1252,3 +1252,50 @@ header.glass { background: color-mix(in srgb, var(--color-canvas) 55%, transpare
   .next-step > p { grid-column: 2; }
   .next-step > a { grid-column: 2; justify-self: start; }
 }
+
+/* ---------- Flat ----------
+   Premium through restraint: no drop shadows, no gradients and no glows on cards, buttons or
+   icons. Depth comes from one indigo hairline; colour is one indigo used everywhere, with mint kept
+   for Amana's state and gold, coral and green only where they carry meaning (status, money). */
+:root, :root[data-theme="dark"] { --shadow-card: none; --shadow-card-hover: none; --shadow-button: none; }
+.widget { border-radius: 18px; box-shadow: none; }
+.widget-lg { border-radius: 22px; }
+.lift:hover { transform: none; box-shadow: none; border-color: var(--color-line-strong); }
+a > .glass-tile:hover { box-shadow: none; }
+@media (min-width: 1024px) { .rail { box-shadow: none; } }
+
+/* Page headers: a flat white band with the one indigo-to-mint hairline. */
+.page-stage { background: var(--color-surface); box-shadow: none; border-radius: 20px; }
+:root[data-theme="dark"] .page-stage { background: var(--color-surface); }
+.page-stage::after { height: 2px; opacity: 1; }
+
+/* One flat indigo for primary actions and the current place. */
+.btn-navy, .btn-navy:hover { background: #24348f !important; box-shadow: none !important; }
+.btn-navy:hover { background: #1d2a78 !important; }
+.page-stage .next-step a { background: #24348f; }
+.nav-active { background: #24348f !important; box-shadow: none !important; }
+:root[data-theme="dark"] .nav-active { background: #3445b0 !important; }
+.chip[aria-pressed="true"], .feed-filter.is-on { background: #24348f; }
+
+/* Icons: one flat treatment. A quiet indigo square with an indigo line icon, never a rainbow. */
+.tile, .tile.is-mint, .tile.is-gold, .tile.is-coral, .tile.is-blue { background: var(--color-navy-50); color: #2c3d9f; box-shadow: none; }
+:root[data-theme="dark"] :is(.tile, .tile.is-mint, .tile.is-gold, .tile.is-coral, .tile.is-blue) { background: rgba(170, 186, 255, 0.1); color: #b9c4ff; }
+.chip-icon { background: var(--color-navy-50); color: #2c3d9f; box-shadow: none; }
+.tile svg, .chip-icon svg { stroke-width: 1.75; }
+
+/* Amana's mark: a flat indigo tile, no gradient, no shadow. */
+.agent-mark { background: #24348f; box-shadow: none; }
+.stage-ink .agent-mark { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18); }
+.core-orb .agent-mark { box-shadow: 0 0 0 5px var(--color-surface); }
+.not-open-core .agent-mark { box-shadow: 0 0 0 8px var(--color-navy-50); }
+
+/* Quiet surfaces stay flat too. */
+.ask-rail, .ask-rail:hover { box-shadow: none; }
+.composer, .composer:focus-within { box-shadow: none; }
+.composer:focus-within { border-color: #2c3d9f; }
+.stage-ink .composer, .stage-ink .composer:focus-within { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.next-step { box-shadow: none; }
+.tab-on { background: #24348f !important; color: #ffffff !important; }
+/* A long figure (two currencies, say) wraps rather than running into its neighbour. */
+.page-stage .figure .font-display:not(.whitespace-nowrap) { font-size: 24px; white-space: normal; line-height: 1.15; overflow-wrap: anywhere; }
+@media (max-width: 639.98px) { .page-stage .figure .font-display:not(.whitespace-nowrap) { font-size: 19px; } }

@@ -230,7 +230,7 @@ export default async function PersonPage({ params, searchParams }: { params: Pro
                     <div><div className="label-caps text-ink-faint mb-1">Does not want</div><ul className="list-disc pl-4 space-y-0.5">{latestSummary.avoid.map((s) => <li key={s}>{s}</li>)}{!latestSummary.avoid.length && <li className="list-none text-ink-faint">—</li>}</ul></div>
                     <div><div className="label-caps text-ink-faint mb-1">Working characteristics</div><ul className="list-disc pl-4 space-y-0.5">{latestSummary.workingCharacteristics.map((s) => <li key={s}>{s}</li>)}{!latestSummary.workingCharacteristics.length && <li className="list-none text-ink-faint">—</li>}</ul></div>
                     <div><div className="label-caps text-ink-faint mb-1">Constraints</div><ul className="list-disc pl-4 space-y-0.5">{latestSummary.constraints.map((s) => <li key={s}>{s}</li>)}{!latestSummary.constraints.length && <li className="list-none text-ink-faint">—</li>}</ul></div>
-                    {latestSummary.unresolvedQuestions.length ? <div className="md:col-span-2 rounded-md bg-amber-100/60 border border-amber/20 p-3"><div className="label-caps text-amber mb-1">Still to find out</div><ul className="list-disc pl-4 space-y-0.5 text-ink">{latestSummary.unresolvedQuestions.map((s) => <li key={s}>{s}</li>)}</ul></div> : null}
+                    {latestSummary.unresolvedQuestions.length ? <div className="md:col-span-2 border-l-2 border-amber/60 pl-3"><div className="mb-1 text-[12.5px] font-semibold text-amber">Still to find out</div><ul className="list-disc pl-4 space-y-0.5 text-ink">{latestSummary.unresolvedQuestions.map((s) => <li key={s}>{s}</li>)}</ul></div> : null}
                   </div>
                 ) : <p className="text-[13px] text-ink-muted">Nothing on record yet. Book a conversation, capture the notes and approve the summary, and it appears here.</p>}
               </CardBody>
@@ -254,7 +254,7 @@ export default async function PersonPage({ params, searchParams }: { params: Pro
                   <div>
                     <div className="label-caps text-ink-faint mb-3">Availability</div>
                     <AvailabilityPanel p={person} confirmed={person.availabilityConfirmedAt ? <>Confirmed <DateText date={person.availabilityConfirmedAt} relative />{person.availabilitySource === "self" ? " by them" : ""}{freshness !== "fresh" ? <span className="text-amber"> · worth checking again</span> : null}</> : <span className="text-amber">Not confirmed yet</span>} />
-                    {person.nextAction ? <div className="mt-4 rounded-[12px] bg-surface-muted px-3 py-2.5 text-[13px]"><span className="text-ink-muted">Next action: </span><span className="font-medium">{person.nextAction}</span> <DateText date={person.nextActionDate} relative className="text-ink-faint" /></div> : null}
+                    {person.nextAction ? <div className="mt-4 border-t border-line pt-3 text-[13px]"><span className="text-ink-muted">Next action: </span><span className="font-medium">{person.nextAction}</span> <DateText date={person.nextActionDate} relative className="text-ink-faint" /></div> : null}
                   </div>
                 </div>
               </CardBody>
