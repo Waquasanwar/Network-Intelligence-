@@ -21,6 +21,7 @@ import { standardFor } from "@/lib/standard-for";
 import { ReferenceDrawer } from "@/components/domain/reference-request";
 import { ProofLine } from "@/components/domain/standard";
 import { updateMyConsents } from "@/server/actions/privacy";
+import { answerInApp } from "@/server/actions/connect";
 import { DataRights, ConsentToggles } from "@/components/domain/data-rights";
 import { privacyOf } from "@/lib/privacy";
 import { photoSrc } from "@/lib/photo-src";
@@ -97,6 +98,8 @@ export default async function MemberPage({ searchParams }: { searchParams: Promi
   const net = ["home", "profile"].includes(tab) ? await memberNetwork(p.id, p.tenantId) : null;
   const notes = await notesFor({ personId: p.id }, 8);
   const asks = notes.filter((n) => n.question && !n.answer);
+  // What the connector agent has asked this member and is still waiting on.
+  const connectAsks = tab === "home" ? await prisma.agentAsk.findMany({ where: { personId: p.id, status: { in: ["PENDING", "MORE"] }, approvedAt: null, run: { status: { in: ["ASKING", "SHORTLIST"] } } }, include: { run: { select: { title: true } } }, orderBy: { createdAt: "desc" }, take: 5 }) : [];
   const qp = internal ? `&person=${p.id}` : "";
   const t = trustFor(p, isInternal(user) ? "internal" : "self"); const fit = fitFor(p);
   const screened = p.screeningStatus === "APPROVED" || !!p.screenedAt; const submitted = p.screeningStatus === "SUBMITTED";
@@ -319,6 +322,31 @@ export default async function MemberPage({ searchParams }: { searchParams: Promi
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="min-w-0 space-y-6">
             {!screened ? checklistCard : null}
+            {connectAsks.length ? (
+              <section id="amana-asks" aria-labelledby="amana-asks-h" data-amana-asks>
+                <h2 id="amana-asks-h" className="section-title text-[18px]">Amana is asking</h2>
+                <ul className="mt-3 space-y-3">
+                  {connectAsks.map((a) => (
+                    <li key={a.id} className="widget p-4 sm:p-5">
+                      <div className="flex gap-3">
+                        <AgentMark size={28} />
+                        <div className="min-w-0 flex-1">
+                          <p className="whitespace-pre-line text-[14.5px] leading-[1.6] text-ink">{a.message}</p>
+                          <p className="mt-1.5 text-[12.5px] text-ink-faint">The work: {a.run.title ?? "a piece of work"}</p>
+                          {!internal ? (
+                            <form action={answerInApp} className="mt-3 flex flex-wrap gap-2">
+                              <input type="hidden" name="askId" value={a.id} />
+                              <SubmitButton name="choice" value="YES" pendingText="Sending…">Yes, put me forward</SubmitButton>
+                              <SubmitButton name="choice" value="NO" variant="secondary" pendingText="Sending…">Not now</SubmitButton>
+                            </form>
+                          ) : <p className="mt-2 text-[12.5px] text-ink-faint">Only {p.firstName} can answer this.</p>}
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
             {notes.length ? (
               <section id="from-amana" aria-labelledby="from-amana-h" data-from-amana>
                 <h2 id="from-amana-h" className="section-title text-[18px]">From Amana</h2>

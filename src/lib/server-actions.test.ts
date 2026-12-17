@@ -45,6 +45,9 @@ describe("server-action surface", () => {
     // The public page's two forms. The network is fixed on the server, never taken from the caller,
     // and each is throttled per connection before anything is read or stored.
     applyToJoin: [/publicNetwork\(/, /rateLimit\("join"/],
+    // A person Amana asked has no login. The sealed link decides which ask it is, the endpoint is
+    // throttled, and it can only record that one person's answer to that one ask while it is open.
+    answerByLink: [/readAskLink\(/, /rateLimit\("join"/],
     sendNeed: [/publicNetwork\(/, /rateLimit\("join"/],
     // A referee has no login. The sealed, single-use link decides which request it is, and the
     // endpoint is throttled. It can only add one reference to the one person the link was made for.

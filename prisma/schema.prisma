@@ -64,6 +64,7 @@ model Tenant {
   memberMessages    MemberMessage[]
   agentNotes        AgentNote[]
   referralCredits   ReferralCredit[]
+  agentRuns         AgentRun[]
 }
 
 enum Role {
@@ -290,6 +291,7 @@ model Person {
   invitesSent       Invite[]                @relation("InviteInviter")
   invitesToClaim    Invite[]                @relation("InviteClaim")
   invitesJoined     Invite[]                @relation("InviteJoined")
+  agentAsks         AgentAsk[]
 
   @@index([tenantId])
   @@index([tenantId, availabilityStatus])
@@ -1296,4 +1298,80 @@ model AgentNote {
   @@index([tenantId, audience, createdAt])
   @@index([personId, createdAt])
   @@index([accountId, createdAt])
+}
+
+// ---------- The connector agent ----------
+// One run per need: Amana finds people, asks the best few whether they want to be put forward,
+// drafts a shortlist from those who said yes, and waits for the owner's approval before anyone is
+// introduced. Every step it takes is written down as it happens.
+
+enum AgentRunStatus {
+  WORKING // Amana is looking
+  ASKING // waiting for the people it asked
+  SHORTLIST // shortlist drafted, waiting for the owner's approval
+  INTRODUCED
+  CLOSED
+  FAILED
+}
+
+enum AgentAskStatus {
+  PENDING
+  YES
+  NO
+  MORE // wants to know more before deciding
+}
+
+model AgentRun {
+  id          String         @id @default(cuid())
+  tenantId    String
+  need        String // the need in the words it came in
+  title       String?
+  accountId   String? // the client or agency it is for, when known
+  startedById String?
+  status      AgentRunStatus @default(WORKING)
+  mode        String         @default("ai") // ai | rules
+  summary     String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  tenant Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  steps  AgentStep[]
+  asks   AgentAsk[]
+
+  @@index([tenantId, createdAt])
+}
+
+model AgentStep {
+  id        String   @id @default(cuid())
+  runId     String
+  kind      String // received | search | read | ask | answer | shortlist | approve | introduce | note | error
+  text      String
+  personId  String?
+  createdAt DateTime @default(now())
+
+  run AgentRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([runId, createdAt])
+}
+
+model AgentAsk {
+  id           String         @id @default(cuid())
+  tenantId     String
+  runId        String
+  personId     String
+  message      String // what Amana asked them, in its own words
+  why          String? // why Amana thinks they fit, grounded in their record
+  pitch        String? // the anonymised line drafted for the client
+  status       AgentAskStatus @default(PENDING)
+  reply        String?
+  answeredAt   DateTime?
+  approvedAt   DateTime?
+  approvedById String?
+  createdAt    DateTime       @default(now())
+
+  run    AgentRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  person Person   @relation(fields: [personId], references: [id], onDelete: Cascade)
+
+  @@unique([runId, personId])
+  @@index([personId, status])
 }

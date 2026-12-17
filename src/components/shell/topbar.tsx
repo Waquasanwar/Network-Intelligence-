@@ -11,7 +11,7 @@ import * as React from "react";
 import type { Role } from "@prisma/client";
 import { sectionsFor, locate } from "./nav";
 
-const NAMES: Record<string, string> = {
+const NAMES: Record<string, string> = { connect: "Connect",
   overview: "Overview", network: "Network", import: "Import contacts", conversations: "Conversations", opportunities: "Opportunities", amana: "Amana Expert Network",
   partners: "Partners", relocation: "Relocation", settings: "Settings", integrations: "Integrations", security: "Security", "partner-portal": "Partner portal", "client-workspace": "Client workspace", requirements: "Requirements", portal: "Client & agency portal", commercials: "Commercials", referrals: "Referrals & pitches", member: "My network profile", screening: "Screening", join: "Join the network",
 };

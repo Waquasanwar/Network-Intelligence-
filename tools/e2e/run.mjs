@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 
 const here = dirname(fileURLToPath(import.meta.url));
 // Order matters: later journeys use people and requirements the earlier ones create.
-const suites = ["release", "owner", "network", "roles", "privacy", "money", "misc", "standard", "community", "clutter", "security"];
+const suites = ["release", "owner", "network", "roles", "privacy", "money", "misc", "standard", "community", "connect", "clutter", "security"];
 
 // Everything is closed until the owner releases it. The release journey checks that with every
 // switch off; the rest run with everything released (earnings stays off: the community journey

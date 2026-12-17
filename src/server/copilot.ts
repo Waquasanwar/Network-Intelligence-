@@ -37,6 +37,7 @@ const PERSON_SELECT = {
 } satisfies Prisma.PersonSelect;
 type Row = Prisma.PersonGetPayload<{ select: typeof PERSON_SELECT }>;
 
+export type NetworkRow = Row;
 export type CopilotPick = { id: string; why: string };
 export type CopilotResult = { answer: string; picks: CopilotPick[]; steps: string[]; found: Map<string, Row>; understood: string[] };
 
@@ -66,13 +67,14 @@ How to work:
 
 Finish by calling the recommend tool exactly once. The answer is two to four sentences in plain British English: who is the best fit and why, and what is still unknown. Give each recommended person one short reason grounded in their record.`;
 
-/** Runs the agent for one question. Throws if the API is unreachable, so the caller can fall back. */
-export async function runCopilot(tenantId: string, question: string): Promise<CopilotResult> {
-  const steps: string[] = [];
-  const found = new Map<string, Row>();
-  const understood = new Set<string>();
-  let final: { answer: string; picks: CopilotPick[] } | null = null;
-
+/**
+ * The two read-only tools any agent here uses to look at the network: search, and read one record.
+ * Each call is scoped to the tenant, notes what it did in `steps`, and remembers who it returned in
+ * `found`, so an agent can only ever name people a tool actually showed it.
+ */
+export function networkTools(tenantId: string, ctx: { log: (step: string) => void; found: Map<string, Row>; understood: Set<string> }) {
+  const { found, understood } = ctx;
+  const steps = { push: ctx.log };
   const searchNetwork = betaZodTool({
     name: "search_network",
     description: "Search the people in this network. Every filter is optional: leave a list empty to not filter on it. Text matching is loose (headline, role, skills, sectors, places). Returns at most 15 people with their skills, availability and how well the network knows them.",
@@ -138,6 +140,18 @@ export async function runCopilot(tenantId: string, question: string): Promise<Co
       });
     },
   });
+
+  return { searchNetwork, readPerson };
+}
+
+/** Runs the agent for one question. Throws if the API is unreachable, so the caller can fall back. */
+export async function runCopilot(tenantId: string, question: string): Promise<CopilotResult> {
+  const steps: string[] = [];
+  const found = new Map<string, Row>();
+  const understood = new Set<string>();
+  let final: { answer: string; picks: CopilotPick[] } | null = null;
+
+  const { searchNetwork, readPerson } = networkTools(tenantId, { log: (t) => steps.push(t), found, understood });
 
   const openWork = betaZodTool({
     name: "list_open_work",

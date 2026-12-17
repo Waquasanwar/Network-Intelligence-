@@ -1,8 +1,8 @@
-import { LayoutDashboard, Users, MessagesSquare, Briefcase, Building2, Settings2 } from "lucide-react";
+import { LayoutDashboard, Waypoints, Users, MessagesSquare, Briefcase, Building2, Settings2 } from "lucide-react";
 import type { Role } from "@prisma/client";
 
 /**
- * The app's map. Six places in the side menu; the pages inside each one are the tabs across the
+ * The app's map. Seven places in the side menu; the pages inside each one are the tabs across the
  * top. A page belongs to the section whose tab has the longest matching address, so a person's
  * profile sits under Network › People without being listed anywhere.
  */
@@ -13,6 +13,7 @@ const SHOW_PHASE23 = process.env.NEXT_PUBLIC_FEATURE_PHASE23 !== "false";
 
 const SECTIONS: NavSection[] = [
   { key: "home", label: "Home", icon: LayoutDashboard, pages: [{ href: "/overview", label: "Home" }] },
+  { key: "connect", label: "Connect", icon: Waypoints, pages: [{ href: "/connect", label: "Connect" }] },
   { key: "network", label: "Network", icon: Users, pages: [{ href: "/network", label: "People" }, { href: "/network/map", label: "Map" }, { href: "/invite", label: "Grow" }, { href: "/community", label: "Community" }, { href: "/network/import", label: "Import" }] },
   { key: "conversations", label: "Conversations", icon: MessagesSquare, pages: [{ href: "/conversations", label: "Conversations" }] },
   { key: "work", label: "Work", icon: Briefcase, phase23: true, pages: [{ href: "/requirements", label: "Requirements" }, { href: "/opportunities", label: "Opportunities" }, { href: "/referrals", label: "Referrals and pitches" }, { href: "/relocation", label: "Relocation" }] },
