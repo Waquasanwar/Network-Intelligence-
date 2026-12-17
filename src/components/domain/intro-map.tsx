@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * mint when the person says yes, faded when they say not now. When the team approves, the line to
  * the client turns mint too and the client shows how many were introduced. Still, never animated.
  *
- * Two layouts from the same data: across on wide screens, top to bottom on a phone.
+ * Two layouts from the same data: across when it has room, top to bottom in a narrow column or on a phone.
  */
 
 export type MapPerson = { id: string; name: string; photo: string | null; state: "PENDING" | "YES" | "NO" | "MORE" | "INTRODUCED" };
@@ -48,6 +48,7 @@ export function IntroMap({ client, people, working }: { client: string | null; p
   const node = (q: { x: number; y: number; xm: number; ym: number }) => ({ "--x": `${q.x}%`, "--y": `${q.y}%`, "--xm": `${q.xm}%`, "--ym": `${q.ym}%` }) as CSSProperties;
 
   return (
+    <div className="imap-wrap">
     <div className="imap" role="img" aria-label={`${client ?? "The need"}, Amana, and ${people.length} ${people.length === 1 ? "person" : "people"}: ${people.map((p) => `${p.name}, ${WORD[p.state].toLowerCase()}`).join("; ") || "nobody asked yet"}`} data-intro-map>
       {[false, true].map((narrow) => (
         <svg key={String(narrow)} className={cn("imap-lines", narrow ? "is-narrow" : "is-wide")} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -80,6 +81,7 @@ export function IntroMap({ client, people, working }: { client: string | null; p
       })}
 
       {!people.length && !working ? <p className="imap-empty">Nobody in the network fits yet</p> : null}
+    </div>
     </div>
   );
 }

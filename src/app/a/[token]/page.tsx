@@ -30,7 +30,7 @@ export default async function AnswerPage({ params, searchParams }: { params: Pro
     <main className="grid min-h-dvh place-items-center px-4 py-10">
       <div className="w-full max-w-[520px]">
         <div className="mb-6 flex items-center justify-center gap-2.5 text-ink"><BrandMark className="h-[20px] w-auto" /><span className="text-[15px] font-semibold">{ask?.run.tenant.name ?? "Amana Network"}</span></div>
-        <section className="widget p-6 sm:p-8" data-answer-page>
+        <section className="answer-card p-6 sm:p-8" data-answer-page>
           {!ask ? (
             <>
               <h1 className="text-[22px] font-semibold text-ink">This link is not valid</h1>

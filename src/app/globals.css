@@ -1301,36 +1301,133 @@ a > .glass-tile:hover { box-shadow: none; }
 @media (max-width: 639.98px) { .page-stage .figure .font-display:not(.whitespace-nowrap) { font-size: 19px; } }
 
 /* ---------- Introductions (the connector agent) ----------
-   You say who you need; Amana does the work; you take the one decision that is yours. The page
-   shows that and nothing else: your move when there is one, a quiet map of who Amana asked and
-   where each stands, and why it chose them. Flat, light, still. */
+   You say who you need; Amana does the work; you take the one decision that is yours. Cards are
+   flat and soft-cornered. Amana's aura (indigo, violet, mint) appears only where you hand it work
+   or where it needs you: the box you ask in, and your move. Everything is still. */
+:root { --aura: linear-gradient(120deg, #4f5fe8 0%, #8b6cf6 46%, #6fd8b2 100%); --aura-glow: 0 24px 50px -30px rgba(79, 95, 232, 0.6), 0 12px 44px -30px rgba(111, 216, 178, 0.75); --track: #e6e9f8; }
+:root[data-theme="dark"] { --track: #222b52; }
+
 .face { position: relative; display: inline-grid; place-items: center; flex: none; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--tint) 28%, var(--color-surface)); color: color-mix(in srgb, var(--tint) 35%, #0c1b33); }
 .face-initials { font-weight: 700; letter-spacing: 0.02em; line-height: 1; }
 :root[data-theme="dark"] .face { background: color-mix(in srgb, var(--tint) 22%, var(--color-surface)); color: var(--tint); }
-
 .faces { display: flex; align-items: center; }
-.faces > * + * { margin-left: -10px; }
+.faces > * + * { margin-left: -6px; }
 .faces .face { box-shadow: 0 0 0 2px var(--color-surface); }
-.faces [data-state="YES"] .face, .faces [data-state="INTRODUCED"] .face { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px #6fd8b2; }
+.faces [data-state="YES"] .face, .faces [data-state="INTRODUCED"] .face { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3.5px #6fd8b2; }
 .faces [data-state="NO"] .face { opacity: 0.4; }
-.faces [data-state="MORE"] .face { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px #e2b24f; }
+.faces [data-state="MORE"] .face { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3.5px #e2b24f; }
 
-.imap { position: relative; width: 100%; aspect-ratio: 2.7; min-height: 300px; border: 1px solid var(--color-line); border-radius: 20px; background: var(--color-surface); overflow: hidden; }
+/* The box you ask in. */
+.aura-box { border-radius: 28px; padding: 18px 18px 14px; border: 1.5px solid transparent; background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box, var(--aura) border-box; box-shadow: var(--aura-glow); }
+.aura-box:focus-within { box-shadow: var(--aura-glow), 0 0 0 4px rgba(139, 108, 246, 0.14); }
+.aura-ideas { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+.aura-idea { border-radius: 14px; border: 1px solid var(--color-line); background: var(--color-surface-muted); padding: 7px 12px; text-align: left; font-size: 13px; line-height: 1.4; color: var(--color-ink-muted); transition: border-color 150ms ease, color 150ms ease; }
+.aura-idea:hover { border-color: #8b6cf6; color: var(--color-ink); }
+.aura-foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--color-line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.aura-for { display: inline-flex; align-items: center; gap: 6px; height: 40px; max-width: 100%; padding: 0 8px 0 12px; border-radius: 999px; background: var(--color-surface-muted); }
+.aura-for select { min-width: 0; max-width: 240px; background: transparent; border: 0; outline: none; font-size: 13.5px; font-weight: 500; color: var(--color-ink); cursor: pointer; }
+.aura-for:focus-within { box-shadow: 0 0 0 2px #8b6cf6; }
+.aura-send { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #ffffff; background: linear-gradient(120deg, #24348f 0%, #4f4bd0 100%); transition: filter 150ms ease; }
+.aura-send:hover { filter: brightness(1.08); }
+.aura-send:focus-visible { outline: 2px solid #8b6cf6; outline-offset: 3px; }
+.aura-send:disabled { opacity: 0.6; }
+@media (max-width: 639.98px) { .aura-box { padding: 14px 14px 12px; border-radius: 24px; } .aura-send { flex: 1; justify-content: center; } .aura-for { flex: 1 1 100%; } .aura-for select { max-width: none; flex: 1; } }
+
+/* How an introduction works, five beats under the box. */
+.how { margin-top: 20px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.how-beat { position: relative; display: flex; flex-direction: column; gap: 8px; }
+.how-beat:not(:last-child)::after { content: ""; position: absolute; top: 18px; left: 46px; right: -8px; height: 1px; background: var(--color-line-strong); }
+.how-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: var(--color-navy-50); color: #24348f; }
+@media (max-width: 767.98px) {
+  .how { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 46%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; scrollbar-width: none; }
+  .how::-webkit-scrollbar { display: none; }
+  .how-beat { scroll-snap-align: start; }
+}
+
+/* Requests as cards: what, for whom, how far along, and who. */
+.req-card { display: flex; flex-direction: column; height: 100%; border-radius: 22px; border: 1px solid var(--color-line); background: var(--color-surface); padding: 16px 18px; transition: border-color 150ms ease; }
+.req-card:hover { border-color: var(--color-line-strong); }
+.req-card:focus-visible { outline: 2px solid #8b6cf6; outline-offset: 2px; }
+.req-card.is-attention { border: 1.5px solid transparent; background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box, var(--aura) border-box; box-shadow: var(--aura-glow); }
+.req-card > :last-child { margin-top: auto; padding-top: 14px; }
+.req-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--color-ink); }
+
+/* The four beats of every introduction, as a track. */
+.jtrack { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.jtrack-bar { position: relative; display: block; height: 6px; overflow: hidden; border-radius: 999px; background: var(--track); }
+.jtrack-beat[data-beat="done"] .jtrack-bar { background: #2fb389; }
+.jtrack-beat[data-beat="now"] .jtrack-bar { background: linear-gradient(90deg, #4f5fe8, #8b6cf6); }
+.jtrack-beat[data-beat="now"] .jtrack-bar:has(.jtrack-fill) { background: var(--track); }
+.jtrack-fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: linear-gradient(90deg, #4f5fe8, #8b6cf6); }
+.jtrack-beat[data-beat="off"] .jtrack-bar { opacity: 0.5; }
+.jtrack-label { display: block; margin-top: 6px; white-space: nowrap; font-size: 11.5px; color: var(--color-ink-faint); }
+.jtrack-beat[data-beat="done"] .jtrack-label { color: var(--color-ink-muted); }
+.jtrack-beat[data-beat="now"] .jtrack-label { color: #3a3fc0; font-weight: 600; }
+
+/* What Amana needs from you now, or where it stands. */
+.now-card { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; border-radius: 22px; border: 1px solid var(--color-line); background: var(--color-surface); padding: 16px 18px; }
+.your-move { border-radius: 24px; padding: 18px 20px; border: 1.5px solid transparent; background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box, var(--aura) border-box; box-shadow: var(--aura-glow); scroll-margin-top: 24px; }
+.pick { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; border-radius: 16px; border: 1px solid var(--color-line); background: var(--color-surface); padding: 12px; transition: border-color 150ms ease; }
+.pick:has(input:checked) { border-color: #4f5fe8; background: color-mix(in srgb, #4f5fe8 4%, var(--color-surface)); }
+
+/* Amana's work, beat by beat, on a rail. */
+.journey { position: relative; }
+.jstage { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; padding-bottom: 14px; }
+.jstage:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: 2px; width: 2px; border-radius: 2px; background: var(--color-line); }
+.jstage[data-stage="done"]:not(:last-child)::before { background: #a6e3cb; }
+.jstage-dot { position: relative; display: grid; place-items: center; width: 28px; height: 28px; margin-top: 10px; border-radius: 999px; border: 2px solid var(--color-line-strong); background: var(--color-surface); color: #ffffff; }
+.jstage[data-stage="done"] .jstage-dot { border-color: #1f9e7a; background: #1f9e7a; }
+.jstage[data-stage="now"] .jstage-dot { border: 0; background: var(--aura); box-shadow: 0 0 0 5px rgba(139, 108, 246, 0.14); }
+.jstage[data-stage="now"] .jstage-dot::after { content: ""; width: 9px; height: 9px; border-radius: 999px; background: #ffffff; }
+.jstage[data-stage="next"] .jstage-dot { border-style: dashed; }
+.jstage[data-stage="off"] .jstage-dot { border-color: var(--color-line); background: var(--color-surface-muted); color: var(--color-ink-faint); }
+.jstage-body { min-width: 0; border-radius: 20px; border: 1px solid var(--color-line); background: var(--color-surface); padding: 14px 16px; }
+.jstage[data-stage="now"] .jstage-body { border: 1.5px solid transparent; background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box, var(--aura) border-box; }
+.jstage[data-stage="next"] .jstage-body, .jstage[data-stage="off"] .jstage-body { border-style: dashed; background: transparent; padding-block: 11px; }
+.jstage-title { font-size: 14.5px; font-weight: 600; color: var(--color-ink); }
+.jstage[data-stage="next"] .jstage-title, .jstage[data-stage="off"] .jstage-title { font-weight: 500; color: var(--color-ink-faint); }
+.jstage-meta { font-size: 12.5px; color: var(--color-ink-faint); }
+.jstage-content { margin-top: 8px; }
+.said { font-size: 15px; line-height: 1.55; color: var(--color-ink); }
+.said::before { content: "“"; } .said::after { content: "”"; }
+.read-chip { display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: 999px; background: var(--color-navy-50); color: #24348f; font-size: 12.5px; font-weight: 600; }
+.read-chip.is-open { background: transparent; border: 1px dashed var(--color-line-strong); color: var(--color-ink-faint); font-weight: 500; }
+:root[data-theme="dark"] .read-chip:not(.is-open), :root[data-theme="dark"] .how-icon { color: #b8c2ff; }
+.considered { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.considered .face { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3.5px #8b6cf6; margin-right: 3px; }
+.considered-dot { width: 11px; height: 11px; border-radius: 999px; background: var(--color-line-strong); opacity: 0.7; }
+.person-card { border-radius: 16px; background: var(--color-surface-muted); padding: 12px 14px; }
+.why { margin-top: 8px; font-size: 13.5px; line-height: 1.5; color: var(--color-ink-muted); }
+.state-pill { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--color-surface); color: var(--color-ink-faint); font-size: 12px; font-weight: 600; }
+.state-pill[data-state="YES"], .state-pill[data-state="INTRODUCED"] { background: var(--color-teal-50); color: var(--color-teal); }
+.state-pill[data-state="MORE"] { background: var(--color-amber-50); color: var(--color-amber); }
+.answers { display: flex; gap: 4px; }
+.answers-seg { flex: 1; height: 10px; border-radius: 999px; background: var(--track); }
+.answers-seg[data-state="YES"], .answers-seg[data-state="INTRODUCED"] { background: #2fb389; }
+.answers-seg[data-state="MORE"] { background: #e2b24f; }
+.answers-seg[data-state="NO"] { background: var(--color-line-strong); }
+
+/* Who Amana asked, as a picture. Lays itself out across or top to bottom by the room it has. */
+.imap-wrap { container: imap / inline-size; }
+.imap { position: relative; width: 100%; aspect-ratio: 2.7; min-height: 300px; border: 1px solid var(--color-line); border-radius: 22px; overflow: hidden; background: radial-gradient(260px 170px at 45% 50%, rgba(139, 108, 246, 0.12), transparent 70%), radial-gradient(200px 140px at 80% 50%, rgba(111, 216, 178, 0.1), transparent 70%), var(--color-surface); }
 .imap-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .imap-lines.is-narrow { display: none; }
 .imap-line { fill: none; stroke: #c3cae6; stroke-width: 1.5; stroke-dasharray: 5 5; }
-.imap-line.is-need { stroke: #24348f; stroke-dasharray: none; stroke-width: 1.75; }
-.imap-line[data-state="YES"] { stroke: #1f9e7a; stroke-dasharray: none; stroke-width: 2; }
+.imap-line.is-need { stroke: #4f5fe8; stroke-dasharray: none; stroke-width: 1.75; }
+.imap-line.is-need.is-done { stroke: #1f9e7a; }
+.imap-line[data-state="YES"], .imap-line[data-state="INTRODUCED"] { stroke: #1f9e7a; stroke-dasharray: none; stroke-width: 2; }
 .imap-line[data-state="MORE"] { stroke: #d6a33a; }
 .imap-line[data-state="NO"] { stroke: var(--color-line); }
-.imap-line[data-state="INTRODUCED"] { stroke: #1f9e7a; stroke-dasharray: none; stroke-width: 2; }
-.imap-line.is-intro { stroke: #1f9e7a; stroke-dasharray: none; stroke-width: 2; opacity: 0.55; }
 .imap-node { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .imap-node.is-person { flex-direction: row; translate: -29px -50%; text-align: left; gap: 12px; }
-.imap-client { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 22px; background: var(--color-navy-50); color: #24348f; border: 1px solid var(--color-line); }
-.imap-core .agent-mark { box-shadow: 0 0 0 8px var(--color-navy-50); }
-.imap-label { max-width: 180px; font-size: 13px; line-height: 1.3; color: var(--color-ink); }
+.imap-client { position: relative; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 24px; background: var(--color-navy-50); color: #24348f; border: 1px solid var(--color-line); }
+.imap-client.is-done { background: color-mix(in srgb, #6fd8b2 22%, var(--color-surface)); color: #0b6e4f; border-color: #6fd8b2; }
+.imap-count { position: absolute; right: -8px; top: -8px; display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #1f9e7a; color: #ffffff; font-size: 12px; font-weight: 700; }
+.imap-core { display: grid; place-items: center; padding: 6px; border-radius: 26px; background: var(--aura); box-shadow: 0 18px 40px -20px rgba(79, 95, 232, 0.7); }
+.imap-core .agent-mark { box-shadow: none; }
+.imap-label { max-width: 180px; padding: 1px 6px; border-radius: 8px; background: var(--color-surface); font-size: 13px; line-height: 1.3; color: var(--color-ink); }
 .imap-state { display: block; font-size: 12px; color: var(--color-ink-faint); }
+.imap-state.is-done { color: var(--color-teal); font-weight: 600; }
 .imap-face { position: relative; display: inline-flex; }
 .imap-badge { position: absolute; right: -3px; bottom: -3px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 999px; background: var(--color-surface); border: 1.5px solid var(--color-line-strong); color: var(--color-ink-faint); }
 .imap-node[data-state="YES"] .imap-badge, .imap-node[data-state="INTRODUCED"] .imap-badge { background: #1f9e7a; border-color: #1f9e7a; color: #ffffff; }
@@ -1340,8 +1437,8 @@ a > .glass-tile:hover { box-shadow: none; }
 .imap-node[data-state="NO"] { opacity: 0.5; }
 .imap-node[data-state="YES"] .face, .imap-node[data-state="INTRODUCED"] .face { box-shadow: 0 0 0 3px var(--color-surface), 0 0 0 5px #6fd8b2; }
 .imap-empty { position: absolute; right: 8%; top: 50%; translate: 0 -50%; font-size: 13.5px; color: var(--color-ink-faint); }
-@media (max-width: 639.98px) {
-  .imap { aspect-ratio: auto; height: 460px; min-height: 0; }
+@container imap (max-width: 600px) {
+  .imap { aspect-ratio: auto; height: 460px; min-height: 0; background: radial-gradient(200px 170px at 50% 40%, rgba(139, 108, 246, 0.12), transparent 70%), radial-gradient(220px 120px at 50% 78%, rgba(111, 216, 178, 0.1), transparent 70%), var(--color-surface); }
   .imap-lines.is-wide { display: none; }
   .imap-lines.is-narrow { display: block; }
   .imap-node { left: var(--xm); top: var(--ym); }
@@ -1350,22 +1447,5 @@ a > .glass-tile:hover { box-shadow: none; }
   .imap-empty { right: auto; left: 50%; top: 78%; translate: -50% 0; }
 }
 
-.your-move { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; border: 1.5px solid #24348f; border-radius: 20px; background: var(--color-surface); padding: 18px 20px; }
-.your-move.is-quiet { border: 1px solid var(--color-line); }
-.your-move-tag { display: inline-block; margin-bottom: 4px; font-size: 12px; font-weight: 700; color: #24348f; }
-.your-move.is-quiet .your-move-tag { color: var(--color-ink-faint); }
-
-.req-row { display: flex; align-items: center; gap: 16px; padding: 14px 18px; transition: background-color 160ms ease; }
-.req-row:hover { background: var(--color-surface-hover); }
-.req-row.is-attention { background: color-mix(in srgb, #24348f 5%, var(--color-surface)); }
-.imap-line.is-need.is-done { stroke: #1f9e7a; }
-.imap-client { position: relative; }
-.imap-client.is-done { background: color-mix(in srgb, #6fd8b2 22%, var(--color-surface)); color: #0b6e4f; border-color: #6fd8b2; }
-.imap-count { position: absolute; right: -8px; top: -8px; display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #1f9e7a; color: #ffffff; font-size: 12px; font-weight: 700; }
-.imap-state.is-done { color: var(--color-teal); font-weight: 600; }
-/* Labels sit on the surface, so a line never runs through words. */
-.imap-label { background: var(--color-surface); padding: 1px 6px; border-radius: 8px; }
-.faces > * + * { margin-left: -6px; }
-.faces [data-state="YES"] .face, .faces [data-state="INTRODUCED"] .face { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3.5px #6fd8b2; }
-.faces [data-state="MORE"] .face { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3.5px #e2b24f; }
-.connect-box .chip { justify-content: flex-start; text-align: left; }
+/* The page a person answers on. */
+.answer-card { border-radius: 28px; border: 1.5px solid transparent; background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box, var(--aura) border-box; box-shadow: var(--aura-glow); }

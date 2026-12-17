@@ -57,6 +57,13 @@ describe("parseBrief (co-pilot)", () => {
     expect(b.durationMonths).toBe(6);
     expect(b.workRights).toMatch(/no sponsorship/);
   });
+
+  it("reads a length written in words", () => {
+    expect(parseBrief("Interim programme director in Dubai, six months, starting March").durationMonths).toBe(6);
+    expect(parseBrief("Cyber lead in Riyadh for twelve weeks").durationMonths).toBe(null);
+    expect(parseBrief("Cyber lead in Riyadh for eight weeks").durationMonths).toBe(2);
+    expect(parseBrief("CFO on a month's notice in London").durationMonths).toBe(null);
+  });
 });
 
 describe("matchBrief", () => {

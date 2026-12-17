@@ -154,8 +154,10 @@ export function parseBrief(text: string): Brief {
   if (budget) assumptions.push(`Budget read as ${budget.currency} ${budget.amount.toLocaleString("en-GB")}${budget.max ? `–${budget.max.toLocaleString("en-GB")}` : ""} ${budget.kind === "DAY_RATE" ? "per day" : budget.kind === "HOURLY" ? "per hour" : budget.kind === "PROJECT" ? "for the project" : "per year"}.`);
   else questions.push(route === "PERMANENT" ? "Salary range?" : route === "ADVISORY" ? "Hourly rate and how many hours?" : "Day rate or budget?");
 
-  const dur = /(\d{1,2})\s*(months?|mths?|weeks?|wks?)\b/i.exec(t);
-  const durationMonths = dur ? (/w/i.test(dur[2]) ? Math.max(1, Math.round(Number(dur[1]) / 4)) : Number(dur[1])) : null;
+  // "6 months", "six months", "12 weeks"; number words count too ("a"/"an" do not, to avoid "a month's notice").
+  const dur = /\b(\d{1,2}|two|three|four|five|six|seven|eight|nine|ten|one)\s*(?:-\s*)?(months?|mths?|weeks?|wks?)\b/i.exec(t);
+  const durN = dur ? Number(dur[1]) || NUM_WORDS[dur[1].toLowerCase()] || 0 : 0;
+  const durationMonths = dur && durN ? (/w/i.test(dur[2]) ? Math.max(1, Math.round(durN / 4)) : durN) : null;
 
   let startBy: string | null = null;
   if (/\b(asap|immediately|urgent(ly)?|now|straight away)\b/i.test(t)) startBy = "ASAP";
