@@ -140,14 +140,15 @@ async function findAndAskWithRules(run: { id: string; tenantId: string; need: st
   // In the words the need came in, so nothing is lost to a crude reading of it.
   const what = (run.title ?? run.need).replace(/^./, (c) => c.toLowerCase());
   for (const p of best) {
-    const why = [p.headline, p.worked_with_us && "the network has worked with them", p.vouched_by ? `vouched for by ${p.vouched_by}` : null, p.open_to_work && "open to work"].filter(Boolean).join("; ");
+    const facts = [p.worked_with_us && "the network has worked with them", p.vouched_by ? `vouched for by ${p.vouched_by} ${p.vouched_by === 1 ? "person" : "people"}` : null, p.open_to_work && "open to work"].filter(Boolean) as string[];
+    const why = facts.length ? facts.join(", ").replace(/^./, (c) => c.toUpperCase()) : "Matches the skills and place of this need";
     const first = p.name.split(" ")[0];
     await prisma.agentAsk.upsert({
       where: { runId_personId: { runId: run.id, personId: p.id } },
       create: { tenantId: run.tenantId, runId: run.id, personId: p.id, why, message: `Hello ${first}, a piece of work has come to the network that fits what you do: ${what}. Would you like me to put you forward? Nothing is shared with the client unless you say yes. Amana` },
       update: {},
     });
-    await write("ask", `Asked ${p.name} whether they would like to be put forward. ${why}.`, p.id);
+    await write("ask", `Asked ${p.name} whether they would like to be put forward.`, p.id);
   }
   return best.length ? `Matched on ${skills.join(", ") || "the words of the need"}${b.locations.length ? ` and ${b.locations.join(", ")}` : ""}; asked the ${best.length} best known.` : null;
 }

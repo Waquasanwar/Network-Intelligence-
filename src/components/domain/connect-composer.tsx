@@ -26,20 +26,18 @@ export function ConnectComposer({ action, accounts, error }: { action: (f: FormD
   return (
     <form action={action} className="connect-box" data-connect-composer>
       <div className="flex items-start gap-3">
-        <span className="mt-0.5"><AgentMark size={32} /></span>
-        <div className="min-w-0 flex-1">
-          <label htmlFor="need" className="block text-[16px] font-semibold text-ink">Who do you need?</label>
-          <textarea
-            ref={box} id="need" name="need" required minLength={10} maxLength={2000} rows={3} value={need}
-            onChange={(e) => setNeed(e.target.value)}
-            placeholder="The role, where, for how long, and anything fixed such as the start date"
-            className="mt-2 w-full resize-none bg-transparent text-[16px] leading-[1.55] text-ink outline-none placeholder:text-ink-faint"
-          />
-        </div>
+        <span className="mt-0.5"><AgentMark size={30} /></span>
+        <textarea
+          ref={box} id="need" name="need" required minLength={10} maxLength={2000} rows={2} value={need}
+          onChange={(e) => setNeed(e.target.value)}
+          aria-label="Who do you need?"
+          placeholder="An interim CFO for an energy company in Dubai, six months, starting March"
+          className="min-w-0 flex-1 resize-none bg-transparent pt-1 text-[17px] leading-[1.5] text-ink outline-none placeholder:text-ink-faint"
+        />
       </div>
-      {error ? <p role="alert" className="mt-1 pl-11 text-[13px] text-risk">{error}</p> : null}
+      {error ? <p role="alert" className="mt-1 text-[13px] text-risk sm:pl-11">{error}</p> : null}
       {!need ? (
-        <div className="mt-2 flex flex-wrap gap-2 pl-11" aria-label="Examples">
+        <div className="mt-3 flex flex-wrap gap-2 sm:pl-11" aria-label="Examples">
           {EXAMPLES.map((e) => <button key={e} type="button" className="chip" onClick={() => { setNeed(e); box.current?.focus(); }}>{e}</button>)}
         </div>
       ) : null}
