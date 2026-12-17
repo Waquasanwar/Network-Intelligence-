@@ -13,7 +13,7 @@ const SHOW_PHASE23 = process.env.NEXT_PUBLIC_FEATURE_PHASE23 !== "false";
 
 const SECTIONS: NavSection[] = [
   { key: "home", label: "Home", icon: LayoutDashboard, pages: [{ href: "/overview", label: "Home" }] },
-  { key: "connect", label: "Connect", icon: Waypoints, pages: [{ href: "/connect", label: "Connect" }] },
+  { key: "connect", label: "Introductions", icon: Waypoints, pages: [{ href: "/connect", label: "Introductions" }] },
   { key: "network", label: "Network", icon: Users, pages: [{ href: "/network", label: "People" }, { href: "/network/map", label: "Map" }, { href: "/invite", label: "Grow" }, { href: "/community", label: "Community" }, { href: "/network/import", label: "Import" }] },
   { key: "conversations", label: "Conversations", icon: MessagesSquare, pages: [{ href: "/conversations", label: "Conversations" }] },
   { key: "work", label: "Work", icon: Briefcase, phase23: true, pages: [{ href: "/requirements", label: "Requirements" }, { href: "/opportunities", label: "Opportunities" }, { href: "/referrals", label: "Referrals and pitches" }, { href: "/relocation", label: "Relocation" }] },

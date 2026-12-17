@@ -26,7 +26,7 @@ await step("the team hands Amana a need; it looks, then asks the best few privat
   await o.goto(`${BASE}/connect`, { waitUntil: "networkidle" });
   await o.fill('textarea[name="need"]', "Interim programme director for a core banking transformation in Dubai, six months, starting March");
   if (account[0]) await o.selectOption('select[name="accountId"]', account[0]);
-  await Promise.all([o.waitForURL(/\/connect\/c/), o.getByRole("button", { name: "Ask Amana to find someone" }).click()]);
+  await Promise.all([o.waitForURL(/\/connect\/c/), o.getByRole("button", { name: "Find people" }).click()]);
   runId = new URL(o.url()).pathname.split("/").pop();
   await o.waitForSelector('[data-run-status="ASKING"], [data-run-status="CLOSED"], [data-run-status="FAILED"]', { timeout: 120000 });
   assert((await status()) === "ASKING", "Amana is waiting for answers, got " + (await status()));

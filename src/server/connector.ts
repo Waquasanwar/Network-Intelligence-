@@ -45,7 +45,9 @@ const kindOf = (text: string) => (text.startsWith("Searched") ? "search" : text.
 /** Open a run for a need. The caller starts the work (findAndAsk) after the response is sent. */
 export async function startRun(input: { tenantId: string; need: string; accountId?: string | null; startedById?: string | null }): Promise<string> {
   const need = input.need.trim().slice(0, 2000);
-  const title = parseBrief(need).title || need.slice(0, 80);
+  // The title is the need in the person's own words (its first clause), never a reading of it.
+  const first = need.split(/[,.;\n]/)[0].trim();
+  const title = (first.length >= 12 ? first : need).slice(0, 90).replace(/^./, (c) => c.toUpperCase());
   const run = await prisma.agentRun.create({
     data: { tenantId: input.tenantId, need, title, accountId: input.accountId ?? null, startedById: input.startedById ?? null, mode: copilotEnabled() ? "ai" : "rules" },
   });
@@ -124,7 +126,7 @@ async function findAndAskWithAI(run: { id: string; tenantId: string; need: strin
   return summary;
 }
 
-async function findAndAskWithRules(run: { id: string; tenantId: string; need: string }, write: ReturnType<typeof stepWriter>["write"]) {
+async function findAndAskWithRules(run: { id: string; tenantId: string; need: string; title: string | null }, write: ReturnType<typeof stepWriter>["write"]) {
   const found = new Map<string, NetworkRow>();
   const { searchNetwork } = networkTools(run.tenantId, { log: (t) => void write(kindOf(t), t), found, understood: new Set() });
   const b = parseBrief(run.need);
@@ -135,7 +137,8 @@ async function findAndAskWithRules(run: { id: string; tenantId: string; need: st
   let res = await search(skills, b.locations);
   if (res.people.length < 2 && b.locations.length) res = await search(skills, []); // broaden: drop the place
   const best = res.people.sort((x, y) => Number(y.open_to_work) - Number(x.open_to_work) || y.trust - x.trust).slice(0, 3);
-  const what = [b.roles[0] ?? b.title, b.locations[0] && `in ${b.locations[0]}`, b.durationMonths && `for about ${b.durationMonths} months`].filter(Boolean).join(" ");
+  // In the words the need came in, so nothing is lost to a crude reading of it.
+  const what = (run.title ?? run.need).replace(/^./, (c) => c.toLowerCase());
   for (const p of best) {
     const why = [p.headline, p.worked_with_us && "the network has worked with them", p.vouched_by ? `vouched for by ${p.vouched_by}` : null, p.open_to_work && "open to work"].filter(Boolean).join("; ");
     const first = p.name.split(" ")[0];

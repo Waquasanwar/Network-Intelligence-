@@ -1299,3 +1299,60 @@ a > .glass-tile:hover { box-shadow: none; }
 /* A long figure (two currencies, say) wraps rather than running into its neighbour. */
 .page-stage .figure .font-display:not(.whitespace-nowrap) { font-size: 24px; white-space: normal; line-height: 1.15; overflow-wrap: anywhere; }
 @media (max-width: 639.98px) { .page-stage .figure .font-display:not(.whitespace-nowrap) { font-size: 19px; } }
+
+/* ---------- Introductions (the connector agent) ----------
+   The loop is the design: four steps joined by one line, the same four segments on every request,
+   people as cards, and a quiet log of what Amana did. Flat indigo, mint for what is done. */
+.how { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.how::before { content: ""; position: absolute; top: 15px; left: 16px; right: 16px; height: 2px; background: linear-gradient(90deg, #2c3d9f 0%, #6fd8b2 100%); opacity: 0.35; border-radius: 2px; }
+.how-step { position: relative; display: flex; flex-direction: column; gap: 10px; }
+.how-num { position: relative; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; background: #24348f; color: #ffffff; font-size: 13px; font-weight: 700; box-shadow: 0 0 0 5px var(--color-surface); }
+.how-step:last-child .how-num { background: #1f9e7a; }
+@media (max-width: 899.98px) {
+  .how { grid-template-columns: 1fr; gap: 14px; }
+  .how::before { top: 16px; bottom: 16px; left: 15px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, #2c3d9f 0%, #6fd8b2 100%); }
+  .how-step { flex-direction: row; align-items: flex-start; gap: 14px; }
+}
+
+.connect-box { border: 1.5px solid var(--color-line); border-radius: 22px; background: var(--color-surface); padding: 20px 20px 16px; transition: border-color 160ms ease; }
+.connect-box:focus-within { border-color: #2c3d9f; }
+.connect-box .chip { height: auto; min-height: 32px; padding: 6px 12px; text-align: left; white-space: normal; line-height: 1.35; }
+
+.stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.stage { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.stage-bar { display: block; height: 6px; border-radius: 999px; background: var(--color-navy-100); }
+.stage[data-state="done"] .stage-bar { background: #6fd8b2; }
+.stage[data-state="now"] .stage-bar { background: #24348f; }
+.stage-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 500; color: var(--color-ink-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stage[data-state="done"] .stage-label { color: var(--color-teal); }
+.stage[data-state="now"] .stage-label { color: #24348f; font-weight: 700; }
+.stages.is-sm { gap: 4px; }
+.stages.is-sm .stage-bar { height: 4px; }
+.stages.is-stopped .stage-bar { opacity: 0.5; }
+:root[data-theme="dark"] .stage[data-state="now"] .stage-bar { background: #8f9cff; }
+:root[data-theme="dark"] .stage[data-state="now"] .stage-label { color: #b9c4ff; }
+
+.run-card { display: block; height: 100%; border: 1px solid var(--color-line); border-radius: 18px; background: var(--color-surface); padding: 16px 18px; transition: border-color 160ms ease; }
+.run-card:hover { border-color: var(--color-line-strong); }
+.run-card.is-attention { border-color: #24348f; border-width: 1.5px; background: linear-gradient(180deg, #f6f7ff 0%, var(--color-surface) 60%); }
+:root[data-theme="dark"] .run-card.is-attention { background: var(--color-surface); }
+
+.approve-box { border: 1.5px solid #24348f; border-radius: 22px; background: linear-gradient(180deg, #f3f5ff 0%, var(--color-surface) 70%); padding: 20px 22px; }
+:root[data-theme="dark"] .approve-box { background: var(--color-surface); }
+.approve-pick { display: flex; gap: 12px; border: 1px solid var(--color-line); border-radius: 16px; background: var(--color-surface); padding: 14px; cursor: pointer; transition: border-color 160ms ease; }
+.approve-pick:has(input:checked) { border-color: #24348f; }
+
+.person-ask { border: 1px solid var(--color-line); border-radius: 18px; background: var(--color-surface); padding: 16px 18px; }
+.person-ask[data-ask="YES"] { border-left: 3px solid #1f9e7a; }
+.person-ask[data-ask="MORE"] { border-left: 3px solid #d6a33a; }
+.person-ask-avatar { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 999px; background: var(--color-navy-50); color: #24348f; font-size: 14px; font-weight: 700; letter-spacing: 0.02em; }
+:root[data-theme="dark"] .person-ask-avatar { background: rgba(170, 186, 255, 0.12); color: #b9c4ff; }
+
+.log { position: relative; display: flex; flex-direction: column; gap: 14px; }
+.log::before { content: ""; position: absolute; top: 6px; bottom: 6px; left: 11px; width: 1.5px; background: var(--color-line); }
+.log-step { position: relative; display: flex; gap: 12px; }
+.log-dot { position: relative; z-index: 1; display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 999px; background: var(--color-surface); border: 1.5px solid var(--color-line-strong); color: #2c3d9f; }
+.log-dot.is-now { background: #24348f; border-color: #24348f; }
+.log-step[data-step="answer"] .log-dot, .log-step[data-step="introduce"] .log-dot { border-color: #6fd8b2; color: #1f9e7a; }
+.log-step[data-step="shortlist"] .log-dot { background: #24348f; border-color: #24348f; color: #ffffff; }
+@media (max-width: 639.98px) { .stage-label { white-space: normal; font-size: 11.5px; line-height: 1.25; } }
