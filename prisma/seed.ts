@@ -103,7 +103,7 @@ async function main() {
   const partnerTenant = await prisma.tenant.create({ data: { slug: "harbour-search", name: "Harbour Search", type: "RECRUITMENT_PARTNER", brandName: "Harbour Search" } });
   const clientTenant = await prisma.tenant.create({ data: { slug: "meridian-energy", name: "Meridian Energy", type: "DIRECT_CLIENT", brandName: "Meridian Energy" } });
 
-  const waqas = await prisma.user.create({ data: { tenantId: founderTenant.id, email: "waqas@networkintelligence.local", name: "Waqas Anwar", role: "OWNER", passwordHash, mfaEnabled: true, lastLoginAt: daysAgo(0) } });
+  const waqas = await prisma.user.create({ data: { tenantId: founderTenant.id, email: "waqas@networkintelligence.local", name: "Waqas Anwar", role: "OWNER", passwordHash, mfaEnabled: false, lastLoginAt: daysAgo(0) } });
   const richard = await prisma.user.create({ data: { tenantId: founderTenant.id, email: "richard@amana.local", name: "Richard Cole", role: "CONTRIBUTOR", passwordHash, lastLoginAt: daysAgo(2) } });
   const soban = await prisma.user.create({ data: { tenantId: founderTenant.id, email: "soban@amana.local", name: "Soban Malik", role: "CONTRIBUTOR", passwordHash, lastLoginAt: daysAgo(1) } });
   const partnerUser = await prisma.user.create({ data: { tenantId: partnerTenant.id, email: "partner@harboursearch.local", name: "Jo Harbour", role: "PARTNER", passwordHash } });
